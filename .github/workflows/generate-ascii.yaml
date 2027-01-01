@@ -23,6 +23,9 @@ jobs:
             
             # - name: List Repo Files
             #   run: ls -ltra
+
+            - name: List Repo Files
+              run: ls -ltra
                
             - name: Execute Shell Script
               run: ./ascii-script.sh
