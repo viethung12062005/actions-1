@@ -3,31 +3,32 @@ name: Generate ASII
 on: push 
 
 jobs:
-    ascii_job:
+    build_job_1:
         runs-on: ubuntu-latest
         steps:
-            - name: Checkout Repo
-              uses: actions/checkout@v7
+            - name: Install Cowsay Program
+              run: sudo apt-get install cowsay
+            
+            - name: Execute Cowsay Command
+              run: cowsay -f dragon "Hello" >> dragon.txt
 
-            # - name: Install Cowsay
-            #   run: sudo apt-get install cowsay -y
+            - name: Sleep for 30 seconds
+              run: sleep 30
+        
+    test_job_2:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Sleep for 10 seconds
+              run: sleep 10
             
-            # - name: Execute Cowsay Command
-            #   run: cowsay -f dragon "Run for cover, I am a DRAGON...RAWR" >> dragon.txt
+            - name: Test FIle Exists
+              run: grep -i "dragon" dragon.txt
             
-            # - name: Test File Exists
-            #   run: grep -i "dragon" dragon.txt
+    deploy_job_3:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Read File 
+              run: cat dragon.txt
             
-            # - name: Read File
-            #   run: cat dragon.txt
-            
-            # - name: List Repo Files
-            #   run: ls -ltra
-
-            - name: List Repo Files
-              run: ls -ltra
-               
-            - name: Execute Shell Script
-              run: | 
-                chmod +x .github/workflows/ascii-script.sh
-                ./.github/workflows/ascii-script.sh
+            - name: Deploy
+              run: Echo "Deploying...."
