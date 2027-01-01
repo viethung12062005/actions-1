@@ -29,5 +29,5 @@ jobs:
                
             - name: Execute Shell Script
               run: | 
-                chmod +x /.github/workflow/ascii-script.sh
+                chmod +x /.github/workflows/ascii-script.sh
                 ./.github/workflows/ascii-script.sh
