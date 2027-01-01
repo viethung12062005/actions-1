@@ -28,5 +28,5 @@ jobs:
               run: ls -ltra
                
             - name: Execute Shell Script
-              run: ./ascii-script.sh
+              run: ./.github/workflows/ascii-script.sh
             
