@@ -28,5 +28,6 @@ jobs:
               run: ls -ltra
                
             - name: Execute Shell Script
-              run: ./.github/workflows/ascii-script.sh
-            
+              run: | 
+                chmod +x /.github/workflow/ascii-script.sh
+                ./.github/workflows/ascii-script.sh
