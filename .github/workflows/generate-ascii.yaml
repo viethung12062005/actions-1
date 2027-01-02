@@ -38,10 +38,11 @@ jobs:
             - name: Download Dragon text file
               uses: actions/download-artifact@v8
               with:
-                path: dragon.txt
+                name: dragon-text-file
+                path: dragon
 
             - name: Read File 
-              run: cat dragon.txt
+              run: cat dragon/dragon.txt
             
             - name: Deploy
               run: Echo "Deploying...."
